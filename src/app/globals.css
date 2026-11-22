@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@import "./skald.css";
+@import "./sections.css";
+
+@theme inline {
+  --font-sans: var(--sk-font-body);
+  --font-serif: var(--sk-font-display);
+  --color-ink: var(--sk-ink);
+  --color-bone: var(--sk-bone);
+  --color-parch: var(--sk-parch);
+  --color-steel: var(--sk-steel);
+  --color-copper: var(--sk-copper);
+
+  /* Abhishta token names, mapped onto Skald's palette, so the shared React Bits ports work unchanged. */
+  --color-paper: #efe8dc;
+  --color-paper-deep: #d8ccbe;
+  --color-card: #f4efe6;
+  --color-ink-muted: #5f5a52;
+  --color-sage: #9b9286;
+  --color-farm: #447089;
+  --color-forest: #242321;
+  --color-gold: #d98a57;
+  --color-gold-soft: #e9e1d5;
+  --color-line: #d8ccbe;
+  --color-alert: #a8341c;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --spacing-s8: 8px;
+  --spacing-s13: 13px;
+  --spacing-s21: 21px;
+  --spacing-s34: 34px;
+  --spacing-s55: 55px;
+  --spacing-s89: 89px;
+  --spacing-s144: 144px;
+  --radius-btn: 999px;
+  --radius-card: 22px;
+  --shadow-card: 0 10px 34px rgb(36 35 33 / 0.08);
+  --shadow-float: 0 21px 55px rgb(36 35 33 / 0.16);
+  --ease-earth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Short screens shed extras inside one-screen sections (as on Abhishta). */
+@custom-variant short (@media (max-width: 1023px) and (max-height: 799px));
+@custom-variant squat (@media (min-width: 1024px) and (max-height: 860px));
