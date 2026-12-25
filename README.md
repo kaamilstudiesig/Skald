@@ -50,7 +50,3 @@ The site makes Skald look big through things he controls, not through made-up re
 11. **Copy that states how he works** (written as a sensible default, not confirmed): what each service includes, revision rounds, travel, platforms, approvals, "ad spend is paid to Meta", "you own the content", "at least three months", "30-minute call", "free audit", and the three ways to work on `/services`.
 
 Search the code for `TODO(client)` to find every spot.
-
-## Contributors
-- [@kaamilstudiesig](https://github.com/kaamilstudiesig)
-- [@inter-rootlabs](https://github.com/inter-rootlabs)
