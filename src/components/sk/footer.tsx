@@ -12,7 +12,7 @@ export function SkFooter() {
         <div className="sk-footer__grid">
           <div className="sk-footer__brand">
             <Mark width={26} />
-            <p>A social media studio. One crew to shoot, edit, post and grow your brand.</p>
+            <p>A creative and digital marketing agency in Bengaluru. Content, websites, search and advertising.</p>
           </div>
           <div>
             <h2>Explore</h2>
@@ -36,25 +36,26 @@ export function SkFooter() {
           </div>
           <div>
             <h2>Talk to us</h2>
+            <Link href="/contact">Start a project ↗</Link>
             <ul>
-              <li>
+              {CONTACT.email && (<li>
                 <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              </li>
-              <li>
+              </li>)}
+              {CONTACT.whatsapp && (<li>
                 <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">
                   WhatsApp
                 </a>
-              </li>
-              <li>
+              </li>)}
+              {CONTACT.instagram && (<li>
                 <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">
                   Instagram
                 </a>
-              </li>
-              <li>
+              </li>)}
+              {CONTACT.linkedin && (<li>
                 <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
                   LinkedIn
                 </a>
-              </li>
+              </li>)}
             </ul>
           </div>
         </div>

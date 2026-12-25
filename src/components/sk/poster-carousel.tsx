@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Component, useMemo, type ReactNode } from "react";
 import FlexCarousel from "@/components/FlexCarousel";
 import { useIntroLive, useMedia } from "./signals";
 
@@ -11,6 +11,12 @@ const WIDE_LOOK = { cardHeight: 0.52, gap: 28, bend: 0.08, reach: 0.2 };
 const SMALL_LOOK = { cardHeight: 0.7, gap: 22, bend: 0.12, reach: 0.24 };
 
 /** Scenery behind the mark: a calm ribbon of reel frames (the Delta band, re-skinned). */
+class RibbonBoundary extends Component<{ children: ReactNode }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() { return this.state.failed ? null : this.props.children; }
+}
+
 export function PosterCarousel() {
   const live = useIntroLive();
   const wide = useMedia("(min-width: 1024px)", true);
@@ -19,7 +25,8 @@ export function PosterCarousel() {
 
   return (
     <div className="sk-band" aria-hidden inert>
-      {live && (
+      <div className="sk-static-band">{items.map(item => <span key={item.src} style={{ backgroundImage: `url(${item.src})` }} />)}</div>
+      {live && <RibbonBoundary>
         <FlexCarousel
           items={items}
           preset="ribbon"
@@ -42,7 +49,7 @@ export function PosterCarousel() {
           captureWheel={false}
           focusOnClick={false}
         />
-      )}
+      </RibbonBoundary>}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { services, work } from "@/content/site";
 import { CaseCard } from "@/components/sk/case-card";
 import { PageHero } from "@/components/sk/page-hero";
 import { ServiceArt } from "@/components/sk/service-art";
-import { CtaSection, FaqSection, Head } from "@/components/sk/sections";
+import { CtaSection, QuotesSection, FaqSection, Head } from "@/components/sk/sections";
 
 // Every slug is prerendered by generateStaticParams, so the page can block on params.
 export const instant = false;
@@ -16,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const s = services.find((x) => x.slug === slug);
-  return s ? { title: s.title, description: `${s.line} ${s.body}` } : {};
+  return s ? { title: s.title + " in Bengaluru", alternates: { canonical: "/services/" + slug }, description: `${s.line} ${s.body}` } : {};
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
@@ -105,6 +105,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
       )}
 
+      {slug === "website-development" && <QuotesSection />}
       <FaqSection items={s.faq} title={`${s.short}, answered.`} tone="ink" />
 
       <CtaSection tone="steel" next={{ href: `/services/${next.slug}`, label: next.title }} />

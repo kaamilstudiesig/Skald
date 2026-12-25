@@ -4,12 +4,10 @@ import { CircularText } from "@/components/bits/CircularText";
 import { BentoTile, MagicBento } from "@/components/bits/MagicBento";
 import { ScrollReveal } from "@/components/bits/ScrollReveal";
 import { SplitText } from "@/components/bits/SplitText";
-import { TiltedCard } from "@/components/bits/TiltedCard";
-import { BRAND, cta, faq, fit, formats, method, numbers, problem, roster, services, testimonials, work } from "@/content/site";
-import { CaseCard } from "./case-card";
+import Image from "next/image";
+import { BRAND, cta, faq, fit, method, numbers, problem, roster, crafts, testimonials, work } from "@/content/site";
 import { CountUp } from "./count-up";
 import { FitLists } from "./fit-lists";
-import { Frame } from "./frame";
 import { Mark } from "./mark";
 import { MethodLyre } from "./method-lyre";
 import { Quotes } from "./quotes";
@@ -78,19 +76,19 @@ export function ProblemSection() {
 
 export function ServicesSection() {
   return (
-    <section data-snap className="sk-screen tone-ink" aria-labelledby="services-title">
+    <section data-snap className="sk-screen tone-ink" style={{ overflowX: "clip" }} aria-labelledby="services-title">
       <div className="sk-wrap">
         <Head
           id="services-title"
           kicker="What we do"
-          title="Four crafts, one crew."
-          sub="Most brands hire a photographer, an editor, a social media person and an ads agency, and none of them talk. We’re all four, in one room."
+          title="Six crafts, one crew."
+          sub="From a first impression on social media to a Google search and a booking on your site, we bring the pieces together."
         />
         <div className="sk-only-wide">
-          <ServicePanels items={services} />
+          <ServicePanels items={crafts} />
         </div>
         <div className="sk-only-narrow">
-          <ServicesDeck items={services} />
+          <ServicesDeck items={crafts} />
         </div>
       </div>
     </section>
@@ -131,34 +129,18 @@ export function NumbersSection() {
 }
 
 export function WorkSection() {
+  const featured = work.find(w => w.cover && !w.sample);
+  if (!featured) return null;
   return (
     <section data-snap className="sk-screen tone-paper" aria-labelledby="work-title">
-      <div className="sk-wrap">
-        <Head
-          id="work-title"
-          kicker="What we make"
-          title="Every format your feed needs."
-          sub="One shoot, cut into everything a brand runs on. Made to look like the biggest name in your category."
-        />
-        <div className="sk-formats">
-          {formats.map((f) => (
-            <TiltedCard key={f.title} amplitude={8} className="sk-formats__card">
-              <Frame tone={f.tone} title={f.title} caption={f.caption} label="Format" ratio="4 / 5" />
-            </TiltedCard>
-          ))}
+      <div className="sk-wrap sk-split">
+        <div>
+          <Head split={false} id="work-title" kicker="Featured website" title={featured.client} sub={featured.summary} />
+          <Link href={`/work/${featured.slug}`} className="sk-link">Explore the project <ArrowRight size={16} /></Link>
         </div>
-        {work.length > 0 && (
-          <div className="sk-work" style={{ marginTop: 55 }}>
-            {work.slice(0, 3).map((w) => (
-              <CaseCard key={w.slug} w={w} />
-            ))}
-          </div>
-        )}
-        <div className="sk-screen__foot">
-          <Link href="/work" className="sk-btn sk-btn--plain">
-            See the work
-          </Link>
-        </div>
+        <Link href={`/work/${featured.slug}`} aria-label={featured.client}>
+          <Image className="sk-project" src={featured.cover!} width={1050} height={578} alt="Cottages along a palm-lined path at Abhishta" />
+        </Link>
       </div>
     </section>
   );
@@ -193,9 +175,9 @@ export function RosterSection() {
 export function QuotesSection() {
   if (!testimonials.length) return null;
   return (
-    <section data-snap className="sk-screen tone-steel" aria-label="What clients say">
+    <section data-snap className="sk-screen tone-steel" aria-label="Website client testimonials">
       <div className="sk-wrap">
-        <p className="sk-kicker">In their words</p>
+        <p className="sk-kicker">Website clients in their own words</p>
         <Quotes items={testimonials} />
       </div>
     </section>

@@ -4,12 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Service } from "@/content/site";
-import { PosterClap, PosterCut, PosterGrid, PosterMeta } from "./posters";
+import { ART } from "./service-art";
 
-const ART = [<PosterClap key="a" />, <PosterCut key="b" />, <PosterGrid key="c" />, <PosterMeta key="d" />];
-const TONES = ["steel", "parch", "ink", "bone"];
+const TONES = ["steel", "parch", "ink", "bone", "steel", "parch"];
 
-/** Four crafts as expanding panels (desktop: hover or focus opens one; phones: all open). */
 export function ServicePanels({ items }: { items: Service[] }) {
   const [open, setOpen] = useState(0);
   return (
@@ -34,12 +32,14 @@ export function ServicePanels({ items }: { items: Service[] }) {
                 ))}
               </ul>
               <Link href={`/services/${s.slug}`} className="sk-link sk-panel__link">
-                More on {s.short.toLowerCase()}
+                {s.slug === "seo" ? "SEO" : s.slug === "google-ads" ? "Google Ads" : "Explore " + s.short}
                 <ArrowRight size={16} aria-hidden />
               </Link>
+              {s.slug === "seo" && <Link href="/services/google-business-profile" className="sk-link sk-panel__link">Business Profile ↗</Link>}
+              {s.slug === "google-ads" && <Link href="/services/meta-ads" className="sk-link sk-panel__link">Meta Ads ↗</Link>}
             </div>
             <div className="sk-panel__art sk-poster-wrap" aria-hidden>
-              {ART[i]}
+              {ART[s.slug]}
             </div>
           </div>
         </article>

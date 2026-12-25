@@ -146,9 +146,9 @@ export function StaggeredMenu({ links, pathname }: { links: { label: string; hre
             <Link data-menu-extra="" href="/contact" onClick={close} className="sk-smenu__cta">
               Start a project
             </Link>
-            <a data-menu-extra="" href={`mailto:${CONTACT.email}`} className="sk-smenu__mail">
+            {CONTACT.email && <a data-menu-extra="" href={`mailto:${CONTACT.email}`} className="sk-smenu__mail">
               {CONTACT.email}
-            </a>
+            </a>}
           </div>
         </nav>
       </div>

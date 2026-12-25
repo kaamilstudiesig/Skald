@@ -7,9 +7,10 @@ import { PageHero } from "@/components/sk/page-hero";
 import { CtaSection, Head } from "@/components/sk/sections";
 import { about } from "@/content/site";
 
-const description = "One crew to shape your story, shoot it, edit it, post it and run your Meta ads.";
+const description = "A Bengaluru creative and digital marketing team working across film, social media, websites, search and paid advertising.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description,
 };
@@ -54,7 +55,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section data-snap className="sk-screen sk-inner tone-parch" aria-labelledby="crew-title">
+      {about.crew.length > 0 && <section data-snap className="sk-screen sk-inner tone-parch" aria-labelledby="crew-title">
         <div className="sk-wrap">
           <Head
             id="crew-title"
@@ -64,7 +65,7 @@ export default function AboutPage() {
           />
           <Crew members={about.crew} />
         </div>
-      </section>
+      </section>}
 
       <CtaSection tone="steel" />
     </>

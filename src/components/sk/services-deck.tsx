@@ -5,12 +5,10 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { CardSwap } from "@/components/bits/CardSwap";
 import type { Service } from "@/content/site";
-import { PosterClap, PosterCut, PosterGrid, PosterMeta } from "./posters";
+import { ART } from "./service-art";
 
-const ART = [<PosterClap key="a" />, <PosterCut key="b" />, <PosterGrid key="c" />, <PosterMeta key="d" />];
-const TONES = ["steel", "parch", "ink", "bone"];
+const TONES = ["steel", "parch", "ink", "bone", "steel", "parch"];
 
-/** Phones and tablets: the four services as a React Bits CardSwap deck, moved by drag only. */
 export function ServicesDeck({ items }: { items: Service[] }) {
   const [active, setActive] = useState(0);
   return (
@@ -21,15 +19,17 @@ export function ServicesDeck({ items }: { items: Service[] }) {
             <div className="sk-deck__top">
               <h3 className="sk-panel__word">{s.short}</h3>
               <div className="sk-deck__art sk-poster-wrap" aria-hidden>
-                {ART[i]}
+                {ART[s.slug]}
               </div>
             </div>
             <p className="sk-panel__title">{s.title}</p>
             <p className="sk-panel__line">{s.line}</p>
             <Link href={`/services/${s.slug}`} className="sk-link sk-panel__link">
-              More on {s.short.toLowerCase()}
-              <ArrowRight size={16} aria-hidden />
-            </Link>
+                {s.slug === "seo" ? "SEO" : s.slug === "google-ads" ? "Google Ads" : "Explore " + s.short}
+                <ArrowRight size={16} aria-hidden />
+              </Link>
+              {s.slug === "seo" && <Link href="/services/google-business-profile" className="sk-link sk-panel__link">Business Profile ↗</Link>}
+              {s.slug === "google-ads" && <Link href="/services/meta-ads" className="sk-link sk-panel__link">Meta Ads ↗</Link>}
           </article>
         ))}
       </CardSwap>

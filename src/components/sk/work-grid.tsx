@@ -4,21 +4,22 @@ import { useState } from "react";
 import type { Work } from "@/content/site";
 import { CaseCard } from "./case-card";
 
-const FILTERS = ["All", "Shoot", "Edit", "Post", "Grow"];
+
 
 /** All case studies with service filters. */
 export function WorkGrid({ items }: { items: Work[] }) {
+  const filters = ["All", ...new Set(items.flatMap(item => item.services))];
   const [f, setF] = useState("All");
   const shown = f === "All" ? items : items.filter((w) => w.services.includes(f));
   return (
     <>
-      <div className="sk-filters" role="group" aria-label="Filter by service">
-        {FILTERS.map((x) => (
+      {filters.length > 2 && <div className="sk-filters" role="group" aria-label="Filter by service">
+        {filters.map((x) => (
           <button key={x} type="button" className="sk-filter" aria-pressed={f === x} onClick={() => setF(x)}>
             {x}
           </button>
         ))}
-      </div>
+      </div>}
       <p className="sr-only" aria-live="polite">
         {shown.length} {shown.length === 1 ? "case study" : "case studies"} shown
       </p>

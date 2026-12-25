@@ -21,7 +21,7 @@ export const privacyHtml = `<h1>Privacy Policy</h1>
 
 <section id="information">
   <h2>1. Information we collect</h2>
-  <p>Our contact form collects your name, brand, email address, phone or WhatsApp number, the services you’re interested in, and your message. When you email or message us on WhatsApp, we receive the contact details, messages, and files you share. If we work together, we may also receive information needed to deliver the project, such as brand assets and project contacts.</p>
+  <p>Our project planner prepares a brief on your device with your name, brand, email address, phone or WhatsApp number, the services you’re interested in, your optional budget and your message. We receive the brief only when you send it. When you email or message us on WhatsApp, we receive the contact details, messages, and files you share. If we work together, we may also receive information needed to deliver the project, such as brand assets and project contacts.</p>
   <p>Website hosting logs and analytics may record technical and usage information such as IP addresses, browser and device details, pages visited, and referral sources.</p>
 </section>
 
@@ -62,7 +62,7 @@ export const privacyHtml = `<h1>Privacy Policy</h1>
 
 <section id="contact">
   <h2>9. Contact us</h2>
-  <p>For privacy questions or requests, email <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+  <p>For privacy questions or requests, email <a href="mailto:interrootlabs@gmail.com">interrootlabs@gmail.com</a>.</p>
 </section>`;
 
 export const termsHtml = `<h1>Terms of Service</h1>
@@ -72,13 +72,13 @@ export const termsHtml = `<h1>Terms of Service</h1>
 
 <section>
   <h2>1. Services and client agreements</h2>
-  <p>Skald is a social media studio offering photo and video production, editing, social media management for Instagram, Facebook, and LinkedIn, and Meta ads management for brands.</p>
+  <p>Skald is a creative and digital marketing agency providing production, editing, social media management, website development, SEO, Google Business Profile management, Google Ads and Meta Ads.</p>
   <p>A separate written proposal you accept or a client agreement governs paid work, including its scope, deliverables, fees, and payment terms. The proposal or agreement controls if these website terms conflict with it on a matter relating to the project.</p>
 </section>
 
 <section>
   <h2>2. Results and ad spend</h2>
-  <p>We do not guarantee social media or advertising results such as reach, engagement, leads, or sales. Results depend on factors such as audience response, the offer, budget, competition, and platform changes. Clients pay Meta directly for Meta ad spend.</p>
+  <p>We do not guarantee social media or advertising results such as reach, engagement, leads, or sales. Results depend on factors such as audience response, the offer, budget, competition, and platform changes. Clients pay Google or Meta directly for ad spend, separately from management fees. Search rankings and profile verification are outside our control.</p>
 </section>
 
 <section>
@@ -93,7 +93,7 @@ export const termsHtml = `<h1>Terms of Service</h1>
 
 <section>
   <h2>5. Third-party platforms</h2>
-  <p>Meta, Instagram, Facebook, LinkedIn, and other third-party platforms have their own terms, policies, and rules. Those apply to your use of each platform. Skald does not control platform availability, moderation, or policy changes.</p>
+  <p>Google, Meta, Instagram, Facebook, LinkedIn, and other third-party platforms have their own terms, policies, and rules. Those apply to your use of each platform. Skald does not control platform availability, moderation, or policy changes.</p>
 </section>
 
 <section>
@@ -108,5 +108,5 @@ export const termsHtml = `<h1>Terms of Service</h1>
 
 <section>
   <h2>8. Contact us</h2>
-  <p>For questions about these terms, email <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+  <p>For questions about these terms, email <a href="mailto:interrootlabs@gmail.com">interrootlabs@gmail.com</a>.</p>
 </section>`;

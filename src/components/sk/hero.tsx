@@ -42,8 +42,7 @@ export function SkHero() {
           {hero.note.before}
           <mark className="sk-hl">{hero.note.hl1}</mark>
           {hero.note.mid}
-          <s className="sk-strike">{hero.note.strike}</s>
-          {hero.note.after}
+          <br /><Link href="/work" className="underline">Explore our work ↗</Link>
         </p>
       </div>
     </section>

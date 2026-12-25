@@ -6,9 +6,10 @@ import { PageHero } from "@/components/sk/page-hero";
 import { FaqSection } from "@/components/sk/sections";
 import { CONTACT } from "@/content/site";
 
-const description = "Tell us about your brand. We read every brief ourselves and reply with next steps.";
+const description = "Tell us about your brand. Send a brief by email or message us on WhatsApp.";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description,
 };
@@ -26,18 +27,18 @@ export default function ContactPage() {
       <section data-snap className="sk-screen sk-inner tone-paper" aria-label="Project enquiries">
         <div className="sk-wrap sk-contact">
           <div className="sk-contact__info">
-            <div className="sk-contact__line">
+            {CONTACT.email && (<div className="sk-contact__line">
               <span>Email</span>
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-            </div>
-            <div className="sk-contact__line">
+            </div>)}
+            {CONTACT.whatsapp && (<div className="sk-contact__line">
               <span>WhatsApp</span>
-              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">Message us</a>
-            </div>
-            <div className="sk-contact__line">
+              <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer">+91 63623 51909</a>
+            </div>)}
+            {CONTACT.instagram && (<div className="sk-contact__line">
               <span>Instagram</span>
               <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer">Follow the work</a>
-            </div>
+            </div>)}
             <div className="sk-inner-contact-next">
               <h2 className="sk-kicker">What happens next</h2>
               <ol className="sk-steps">
@@ -47,7 +48,7 @@ export default function ContactPage() {
                 </li>
                 <li>
                   <h3>A 30-minute call</h3>
-                  <p>We look at your profiles and ads together and tell you what we’d change first.</p>
+                  <p>We look at your website, profiles and campaigns together and tell you what we’d change first.</p>
                 </li>
                 <li>
                   <h3>A clear proposal</h3>

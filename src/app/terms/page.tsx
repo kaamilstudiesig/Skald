@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { FreeScroll } from "@/components/sk/free-scroll";
 import { termsHtml } from "@/content/legal";
 
-export const metadata: Metadata = { title: "Terms of service" };
+export const metadata: Metadata = {
+  alternates: { canonical: "/terms" }, title: "Terms of service" };
 
 export default function Page() {
   return (
