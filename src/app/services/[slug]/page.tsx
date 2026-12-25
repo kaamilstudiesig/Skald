@@ -1,3 +1,4 @@
+import { LeadStory } from "@/components/sk/lead-story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { services, work } from "@/content/site";
@@ -105,6 +106,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
       )}
 
+      <LeadStory source={slug} />
       {slug === "website-development" && <QuotesSection />}
       <FaqSection items={s.faq} title={`${s.short}, answered.`} tone="ink" />
 

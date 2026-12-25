@@ -7,7 +7,7 @@ import { Stepper } from "@/components/bits/Stepper";
 import { CONTACT, services } from "@/content/site";
 import { Mark } from "./mark";
 
-const options = [...services, { slug: "complete", title: "Complete digital marketing" }, { slug: "guidance", title: "Help me choose" }];
+const options = [...services, { slug: "dartit", title: "DartIt lead management" }, { slug: "complete", title: "Complete digital marketing" }, { slug: "guidance", title: "Help me choose" }];
 
 type FieldName = "name" | "brand" | "email" | "phone" | "brief";
 type Issue = [FieldName, string];

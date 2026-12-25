@@ -1,3 +1,4 @@
+import { LeadStory } from "@/components/sk/lead-story";
 import { SkHero } from "@/components/sk/hero";
 import { Loader } from "@/components/sk/loader";
 import {
@@ -25,6 +26,7 @@ export default function Home() {
       <ServicesSection />
       <WorkSection />
       <MethodSection />
+      <LeadStory />
       <NumbersSection />
       <RosterSection />
       <FitSection />

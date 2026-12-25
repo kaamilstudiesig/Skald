@@ -1,3 +1,4 @@
+import { LeadStory } from "@/components/sk/lead-story";
 import type { Metadata } from "next";
 import { BentoTile, MagicBento } from "@/components/bits/MagicBento";
 import Link from "next/link";
@@ -88,6 +89,7 @@ export default function ServicesPage() {
       </section>
 
       <MethodSection tone="parch" />
+      <LeadStory />
       <FaqSection tone="ink" />
       <CtaSection tone="steel" />
     </>

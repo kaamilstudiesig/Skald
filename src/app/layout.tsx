@@ -2,6 +2,7 @@ import { CONTACT, origin } from "@/content/site";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost, Marcellus } from "next/font/google";
 import { SmoothScroll } from "@/components/sk/smooth-scroll";
+import { SiteChrome } from "@/components/sk/site-chrome";
 import { SkNav } from "@/components/sk/nav";
 import { SkFooter } from "@/components/sk/footer";
 import "./globals.css";
@@ -39,11 +40,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="sk-skip">
           Skip to content
         </a>
-        <SmoothScroll />
-        <SkNav />
+        <SiteChrome><SmoothScroll /><SkNav /></SiteChrome>
         <main id="main">{children}</main>
-        <SkFooter />
-        {CONTACT.whatsapp && <a className="sk-chat" href={CONTACT.whatsapp + "?text=Hi%20Skald%20Media%2C%20can%20we%20discuss%20my%20project%3F"} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}
+        <SiteChrome>
+          <SkFooter />
+          {CONTACT.whatsapp && <a className="sk-chat" href={CONTACT.whatsapp + "?text=Hi%20Skald%20Media%2C%20can%20we%20discuss%20my%20project%3F"} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}
+        </SiteChrome>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "Organization", name: "Skald Media",
           url: origin, logo: origin + "/brand/skald-mark.png", areaServed: "Bengaluru",
