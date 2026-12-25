@@ -5,19 +5,19 @@
 // and quotes, then set `sample: false` (or delete the item). Never ship invented results.
 
 // ---------------------------------------------------------------- contact
-// TODO(client): real email, phone/WhatsApp, Instagram, city.
+export const origin = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://skald-media.vercel.app").origin;
+const number = (process.env.NEXT_PUBLIC_WHATSAPP || "916362351909").replace(/\D/g, "");
 export const CONTACT = {
-  email: "hello@example.com" /* TODO(client): real address */,
-  phone: "+91 00000 00000",
-  whatsapp: "https://wa.me/910000000000",
-  instagram: "https://instagram.com/",
-  linkedin: "https://linkedin.com/",
-  city: "Your city",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "interrootlabs@gmail.com",
+  whatsapp: number ? `https://wa.me/${number}` : "",
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+  city: "Bengaluru, India",
 };
 
 export const BRAND = {
   name: "Skald",
-  tagline: ["Social media", "Strategy", "Story", "Growth"],
+  tagline: ["Content", "Social media", "Websites", "SEO", "Google Ads", "Meta Ads", "Local search"],
 };
 
 export const nav = [
@@ -30,14 +30,12 @@ export const nav = [
 // ---------------------------------------------------------------- hero
 export const hero = {
   lineA: "Your brand,",
-  lineB: "told",
-  rotating: ["on film.", "every day.", "to buyers.", "at scale."],
+  lineB: "seen",
+  rotating: ["on film.", "on social.", "on Google.", "online."],
   note: {
-    before: "One crew to ",
-    hl1: "shoot, edit, post",
-    mid: " and run your Meta ads. We plan every frame around a story, not ",
-    strike: "posting for the sake of it",
-    after: ".",
+    before: "One Bengaluru crew for ",
+    hl1: "content, websites and SEO",
+    mid: ". We run Google and Meta ads to bring you enquiries.",
   },
   cta: "Start a project",
 };
@@ -138,10 +136,202 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "website-development",
+    short: "Build",
+    title: "Website design & development",
+    line: "Make the next step obvious.",
+    body: "From a first visit on a phone to a booking or enquiry, we design the route around your customers. We build business websites, campaign pages and online stores for brands in Bengaluru and beyond.",
+    includes: [
+      "Custom design for mobile and desktop",
+      "Landing pages and e-commerce",
+      "WhatsApp, forms and CRM connections",
+      "Search-friendly page structure",
+      "Speed and accessibility checks",
+      "Launch support and maintenance options"
+    ],
+    steps: [
+      {
+        title: "Map",
+        body: "Choose the action each page should lead to and sketch the path there."
+      },
+      {
+        title: "Build",
+        body: "Review the layout, copy and working pages on real screen sizes."
+      },
+      {
+        title: "Launch",
+        body: "Check links, test enquiries, connect the domain and hand over access."
+      }
+    ],
+    outcomes: [
+      "A responsive website",
+      "Clear paths to book, buy or enquire",
+      "Launch checklist and handover"
+    ],
+    frame: {
+      label: "Browser",
+      caption: "Mobile to desktop"
+    },
+    faq: [
+      {
+        q: "Is SEO included?",
+        a: "We include page titles, headings and a crawlable structure. Ongoing keyword research and content updates are separate."
+      },
+      {
+        q: "Can you improve our existing site?",
+        a: "Yes. We review the platform and the pages where customers drop off before recommending changes."
+      }
+    ]
+  },
+  {
+    slug: "seo",
+    short: "Rank",
+    title: "Search engine optimisation (SEO)",
+    line: "Meet customers at the question they ask.",
+    body: "We research the terms people use for your products and services, fix barriers to discovery and build pages that answer those searches.",
+    includes: [
+      "Search intent and keyword research",
+      "Technical SEO audits",
+      "Page titles, copy and internal links",
+      "Local service pages",
+      "Search Console setup",
+      "Organic traffic and enquiry reports"
+    ],
+    steps: [
+      {
+        title: "Audit",
+        body: "Check which pages Google can discover and where customers land."
+      },
+      {
+        title: "Improve",
+        body: "Fix technical issues and make the most relevant pages more useful."
+      },
+      {
+        title: "Review",
+        body: "Compare clicks, queries and qualified enquiries over time."
+      }
+    ],
+    outcomes: [
+      "Prioritised fixes",
+      "A content plan based on searches",
+      "Reporting by landing page"
+    ],
+    frame: {
+      label: "Search",
+      caption: "Organic discovery"
+    },
+    faq: [
+      {
+        q: "Do you guarantee first place?",
+        a: "No. We report progress against a baseline and explain the changes behind it."
+      },
+      {
+        q: "Can we start with an audit?",
+        a: "Yes. We can scope an audit independently of ongoing SEO."
+      }
+    ]
+  },
+  {
+    slug: "google-business-profile",
+    short: "Local",
+    title: "Google Business Profile management",
+    line: "Help nearby customers find your door.",
+    body: "We help eligible local businesses present accurate information on Google Search and Maps, from the right service area to holiday hours and booking links.",
+    includes: [
+      "Profile setup or claim support",
+      "Verification guidance",
+      "Services, categories and opening hours",
+      "Photo and post updates",
+      "Review response support",
+      "Calls, directions and website clicks"
+    ],
+    steps: [
+      {
+        title: "Check",
+        body: "Review eligibility, ownership and existing listings."
+      },
+      {
+        title: "Complete",
+        body: "Work with you on verification and publish accurate details."
+      },
+      {
+        title: "Maintain",
+        body: "Keep hours, photos and services current and review customer actions."
+      }
+    ],
+    outcomes: [
+      "Consistent business details",
+      "A maintained Maps listing",
+      "A record of customer interactions"
+    ],
+    frame: {
+      label: "Maps",
+      caption: "Nearby businesses"
+    },
+    faq: [
+      {
+        q: "Can you guarantee verification?",
+        a: "Google controls verification. We guide you through the steps Google offers your business."
+      },
+      {
+        q: "Who owns the profile?",
+        a: "You retain ownership and invite us as a manager."
+      }
+    ]
+  },
+  {
+    slug: "google-ads",
+    short: "Advertise",
+    title: "Google Ads management",
+    line: "Reach people searching for your offer.",
+    body: "We connect search terms to focused ads and landing pages. Together we review which enquiries turn into real opportunities before changing the budget.",
+    includes: [
+      "Search campaigns and keyword planning",
+      "Location targeting and negative keywords",
+      "Form and call conversion tracking",
+      "Landing page reviews",
+      "Display and YouTube options",
+      "Spend and cost per lead reporting"
+    ],
+    steps: [
+      {
+        title: "Define",
+        body: "Agree on a budget, service area and what counts as a qualified enquiry."
+      },
+      {
+        title: "Launch",
+        body: "Test conversion actions and match ads to the relevant pages."
+      },
+      {
+        title: "Refine",
+        body: "Review search terms, exclude poor matches and compare lead quality."
+      }
+    ],
+    outcomes: [
+      "A campaign in your account",
+      "Visibility into spend",
+      "A plan for the next test"
+    ],
+    frame: {
+      label: "Google Ads",
+      caption: "Search campaign"
+    },
+    faq: [
+      {
+        q: "Does your fee include ad spend?",
+        a: "No. You pay Google directly for media. Our proposal lists management fees separately."
+      },
+      {
+        q: "Do we need a new landing page?",
+        a: "Only if the current page cannot support the offer. We assess it before suggesting a build."
+      }
+    ]
+  },
+  {
     slug: "meta-ads",
     short: "Grow",
-    title: "Meta ads",
-    line: "Ads that earn back what they spend.",
+    title: "Meta Ads management",
+    line: "Test the creative. Track the enquiries.",
     body: "Campaign strategy, creative testing, audiences, pixel and tracking setup, and reporting you can read. Our own crew makes the creatives, so there’s always a fresh one to test.",
     includes: [
       "Account, pixel and conversion setup",
@@ -165,28 +355,33 @@ export const services: Service[] = [
   },
 ];
 
-// ---------------------------------------------------------------- problem
+// Six homepage panels, with individual detail pages for search and advertising.
+export const crafts = services.filter(s => !["google-business-profile", "meta-ads"].includes(s.slug)).map(s => {
+  if (s.slug === "seo") return { ...s, title: "SEO & Google Business Profile", line: "Get found on Search and Maps.", includes: ["Technical and on-page SEO", "Local search", "Profile setup and updates", "Review management"] };
+  if (s.slug === "google-ads") return { ...s, short: "Grow", title: "Google Ads & Meta Ads", line: "Track the journey from click to enquiry.", includes: ["Search and social campaigns", "Audience and keyword research", "Creative testing", "Conversion tracking"] };
+  return s;
+});
+
 export const problem = {
   title: "Sound familiar?",
-  sub: "You built something good. Online, it doesn’t look that way yet.",
+  sub: "Where are you losing potential customers?",
   items: [
-    { title: "You post, and nobody stops.", body: "The feed moves past you. Content without a hook or a story is just noise in someone’s thumb." },
-    { title: "Five people, five looks.", body: "A photographer here, a freelancer editor there, an agency for ads. None of it looks like one brand." },
-    { title: "Ads spend, sales don’t follow.", body: "Boosted posts and guesswork. Money goes out and nobody can tell you what came back." },
+    { title: "People scroll past.", body: "The product is good, but the first three seconds of your reel never show why." },
+    { title: "Someone else shows up.", body: "Nearby customers search Google and Maps for what you do and find a competitor first." },
+    { title: "Clicks go nowhere.", body: "Your ads bring people to the website. The booking button is buried and nobody knows which clicks became enquiries." },
   ],
 };
 
-// ---------------------------------------------------------------- method (the lyre)
 export const method = {
   title: "Six strings, one story.",
-  sub: "Every account we run goes through the same method, from the first call to the ad that scales.",
+  sub: "We start with what customers need to do and choose the channels that help them do it.",
   steps: [
-    { name: "Listen", body: "A deep call and an audit of your brand, profiles, ads and competitors." },
-    { name: "Script", body: "Strategy, content pillars, hooks and a calendar, approved before we shoot." },
-    { name: "Shoot", body: "One focused production day that films weeks of content." },
-    { name: "Cut", body: "Edits built for each platform, with hook variations for testing." },
-    { name: "Post", body: "Scheduling, captions, community and a profile that looks the part." },
-    { name: "Amplify", body: "Meta ads behind the content that works. Then we do it all again, better." },
+    { name: "Listen", body: "Learn how customers find you and what makes them choose you." },
+    { name: "Plan", body: "Agree on the audience, offer, channels and measures of success." },
+    { name: "Create", body: "Shape the story through copy, photography and film." },
+    { name: "Build", body: "Connect the website, local listings and enquiry forms." },
+    { name: "Amplify", body: "Reach customers through search, social posts and paid campaigns." },
+    { name: "Optimise", body: "Review real enquiries with your team and decide what to improve next." },
   ],
 };
 
@@ -195,9 +390,9 @@ export const method = {
 // TODO(client): confirm each standard is one he will keep for every account.
 export const numbers = {
   title: "Numbers we hold ourselves to.",
-  sub: "Not promises about your growth. Promises about our work, kept on every account we run.",
+  sub: "Our production targets for monthly content plans. We agree timings for web and search projects separately.",
   items: [
-    { value: "4", suffix: " in 1", label: "Crafts under one roof", note: "Shoot, edit, post and ads" },
+    { value: "6", suffix: " in 1", label: "Crafts under one roof", note: "Shoot, edit, post, build, rank and grow" },
     { value: "30", suffix: " days", label: "Planned ahead", note: "Your calendar, approved before the month starts" },
     { value: "3", suffix: " hooks", label: "On every ad edit", note: "So the ads always have something to test" },
     { value: "48", suffix: "h", label: "Shoot to first cut", note: "Edits in your hands while the shoot is fresh" },
@@ -211,8 +406,8 @@ export const formats = [
   { title: "Brand films", caption: "The story, in two minutes", tone: "ink" as const },
   { title: "Product shoots", caption: "Food, fashion, product", tone: "copper" as const },
   { title: "Ad creatives", caption: "Cut for testing", tone: "parch" as const },
-  { title: "Founder content", caption: "Faces people trust", tone: "steel" as const },
-  { title: "Carousels", caption: "Saved, shared, swiped", tone: "ink" as const },
+  { title: "Websites", caption: "From visit to booking", tone: "steel" as const },
+  { title: "Search campaigns", caption: "From query to enquiry", tone: "ink" as const },
 ];
 
 // ---------------------------------------------------------------- roster
@@ -231,6 +426,8 @@ export const roster = {
 // ---------------------------------------------------------------- work (real case studies only)
 export type Work = {
   slug: string;
+  website?: string;
+  cover?: string;
   client: string;
   industry: string;
   services: string[];
@@ -239,7 +436,7 @@ export type Work = {
   challenge: string;
   approach: string[];
   results: { value: string; label: string }[];
-  quote?: { text: string; name: string; role: string };
+  quote?: { approvedForWebsite: boolean; text: string; name: string; role: string };
   tone: "steel" | "ink" | "copper";
   sample: boolean;
 };
@@ -250,12 +447,30 @@ export type Work = {
 //   slug: "client-name", client: "Client name", industry: "Café chain", services: ["Shoot", "Post"],
 //   headline: "...", summary: "...", challenge: "...", approach: ["..."],
 //   results: [{ value: "+38%", label: "Weekday footfall" }],
-//   quote: { text: "...", name: "...", role: "..." }, tone: "copper", sample: false,
+//   quote: { approvedForWebsite: false, text: "...", name: "...", role: "..." }, tone: "copper", sample: false,
 // },
-export const work: Work[] = [];
+export const work: Work[] = [{
+  slug: "abhishta-agri-farm-stay",
+  client: "Abhishta Agri Farm Stay",
+  website: "https://www.abhishtaagrifarmstay.com/",
+  cover: "/abhishta.webp",
+  industry: "Hospitality",
+  services: ["Build"],
+  headline: "A countryside stay guests can explore before they book.",
+  summary: "We built a website where guests can compare cottages, take a virtual tour and check availability directly with the farm.",
+  challenge: "A family planning a weekend and a team organising an outing need different details. Both want to see the property before they enquire.",
+  approach: [
+    "Organised accommodation, experiences and group events into separate pages.",
+    "Connected the gallery and 360° tour so visitors can explore the grounds.",
+    "Placed WhatsApp availability links alongside the stay options.",
+  ],
+  results: [],
+  tone: "steel",
+  sample: false,
+}];
 
 // ---------------------------------------------------------------- testimonials (from real case studies)
-export const testimonials = work.filter((w) => w.quote).map((w) => ({ ...w.quote!, client: w.client, sample: w.sample }));
+export const testimonials = work.filter((w) => !w.sample && w.services.includes("Build") && w.quote?.approvedForWebsite).map((w) => ({ ...w.quote!, client: w.client, sample: w.sample }));
 
 // ---------------------------------------------------------------- fit
 // TODO(client): confirm the minimum commitment ("three months") and the not-a-fit list.
@@ -264,9 +479,9 @@ export const fit = {
   sub: "The brands we do our best work for, and the ones we’d point somewhere else.",
   yes: [
     "Brands with a product or place worth filming",
-    "Owners ready to show up on camera, or let their team",
+    "Local teams looking to reach customers on Google",
     "Businesses that want leads and sales, not just likes",
-    "Teams who can commit to at least three months",
+    "Brands launching a website or planning an ongoing campaign",
   ],
   no: [
     "Anyone looking for a one-off boosted post",
@@ -282,11 +497,11 @@ export const fit = {
 export const faq = {
   title: "Questions we get asked.",
   items: [
-    { q: "Do we have to take all four services?", a: "No. Most brands start with social media management and a monthly shoot, then add Meta ads once there’s content worth putting money behind. We’ll recommend a starting point on the first call." },
-    { q: "How long until it starts working?", a: "Your profiles look different from the first month. Growth in followers, leads and sales builds over the first three months as we learn what your audience responds to." },
-    { q: "What do you need from us?", a: "A kickoff call, access to your accounts, and a few hours on shoot days. After that we handle the planning, filming, editing, posting and ads." },
-    { q: "Who owns the content?", a: "You do. Everything we shoot and edit for you is yours to use." },
-    { q: "How does pricing work?", a: "Monthly retainers built around what you need, plus project pricing for one-off shoots. We send a clear proposal after the first call." },
+    { q: "Can we book just one service?", a: "Yes. Start with a website, a shoot, a Google Business Profile or a single campaign." },
+    { q: "How long does SEO take?", a: "It depends on your starting point and competition. We track search visibility, clicks and enquiries over time." },
+    { q: "What do you need from us?", a: "Your goals, existing brand assets and access to the accounts involved in your project." },
+    { q: "Who owns the work?", a: "Your agreement sets out ownership after payment and any third-party licences." },
+    { q: "How does pricing work?", a: "We quote websites and shoots per project. Ongoing SEO, social media and ads can be managed monthly. You pay Google and Meta directly for ad spend." },
     { q: "Can you work with our in-house team?", a: "Yes. We can shoot and edit for your team, or run strategy and ads while they post." },
   ],
 };
@@ -298,25 +513,19 @@ export const about = {
     "In the Norse world, a skald was the poet who travelled with kings and kept their stories alive. The sagas people still tell were first sung by skalds. We do the same job for brands, with cameras, editors and ad accounts instead of a lyre.",
   principles: [
     { title: "Story before format", body: "We decide what a brand is saying before we decide whether it’s a reel, a carousel or an ad." },
-    { title: "One crew, one look", body: "Strategy, shooting, editing, posting and ads under one roof, so it all looks like one brand." },
+    { title: "One crew, one look", body: "Your website, social posts and search campaigns tell the same story." },
     { title: "Numbers, honestly", body: "We report on what turns into money, and we tell you when something isn’t working." },
     { title: "Fewer clients, more care", body: "We keep the roster small so every brand gets the whole crew, not a junior." },
   ],
   // TODO(client): real names, roles and photos. Drop photos in /public/team/.
-  crew: [
-    { name: "Founder name", role: "Founder & creative director", sample: false },
-    { name: "Name", role: "Director of photography", sample: false },
-    { name: "Name", role: "Lead editor", sample: false },
-    { name: "Name", role: "Social media manager", sample: false },
-    { name: "Name", role: "Performance marketer", sample: false },
-  ],
+  crew: [] as { name: string; role: string }[],
 };
 
 // ---------------------------------------------------------------- cta
 // TODO(client): confirm the call is 30 minutes and the audit is free.
 export const cta = {
   title: "Tell us your story.",
-  sub: "A 30-minute call. We’ll look at your profiles and ads together and tell you what we’d change first. No pitch deck.",
+  sub: "A 30-minute call. We’ll look at your website, profiles and campaigns together and tell you what we’d change first. No pitch deck.",
   button: "Start a project",
   small: ["30 minutes", "Free audit", "No commitment"],
 };

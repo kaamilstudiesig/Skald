@@ -18,7 +18,7 @@ export function HeroFigure() {
       role="img"
       aria-label="The Skald mark, an S shaped like a lyre with copper strings, printed as a halftone. Hover or tap to reveal it."
     >
-      <img src="/brand/skald-hero.webp" alt="" className="sk-figure__img" />
+      <img src="/brand/skald-mark-on-dark.png" alt="" className="sk-figure__img" />
       <HalftoneReveal
         src="/brand/skald-hero.webp"
         fit="contain"

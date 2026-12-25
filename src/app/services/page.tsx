@@ -9,31 +9,18 @@ import { ServiceArt } from "@/components/sk/service-art";
 import { CtaSection, FaqSection, Head, MethodSection } from "@/components/sk/sections";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Services",
-  description: "Photo and video production, editing, social media management and Meta ads, run by one crew around one story.",
+  description: "Photo and video production, editing, social media, websites, SEO, Google Business Profile and paid advertising in Bengaluru.",
 };
 
-// TODO(client): pricing. Each model says "quoted after a call" until he decides what to show.
 const models = [
-  {
-    name: "Project",
-    line: "A single shoot, launch or campaign, start to finish.",
-    ticks: ["Creative direction and shot list", "Shoot day with our crew", "Edited photos and reels", "Ready for every channel"],
-    price: "Quoted per project",
-  },
-  {
-    name: "Monthly",
-    line: "Your social media run end to end, with a shoot every month.",
-    ticks: ["Strategy and content calendar", "A monthly shoot day", "Edits, captions and posting", "Comments, DMs and a monthly report"],
-    price: "Monthly retainer, quoted after a call",
-    hero: true,
-  },
-  {
-    name: "Full crew",
-    line: "Everything in Monthly, plus Meta ads built on the same content.",
-    ticks: ["Everything in Monthly", "Ad account, pixel and tracking", "Creative testing every week", "Spend that follows results"],
-    price: "Monthly retainer, quoted after a call",
-  },
+  { name: "Local presence", line: "Give customers a place to find you and book.",
+    ticks: ["Business website", "Google Business Profile for eligible businesses", "On-page SEO", "Enquiry setup"], price: "Project quote" },
+  { name: "Brand growth", line: "Stay visible between launches.",
+    ticks: ["Content production", "Social media management", "Local SEO", "Meta Ads management"], price: "Monthly quote plus ad spend", hero: true },
+  { name: "Full digital", line: "Connect search, social and the website.",
+    ticks: ["Web development", "Content and social media", "Ongoing SEO and profile updates", "Google and Meta campaigns"], price: "Project and monthly fees plus ad spend" },
 ];
 
 export default function ServicesPage() {
@@ -41,8 +28,8 @@ export default function ServicesPage() {
     <>
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
-        title="Shoot it. Cut it. Post it. Grow it."
-        sub="Four crafts that usually live in four different companies. At Skald they share one room, one calendar and one story."
+        title="One brand. Every touchpoint."
+        sub="Choose a single service or bring your content, website, search and advertising together with one crew."
         art={
           <div className="sk-poster-wrap" style={{ rotate: "4deg" }} aria-hidden>
             <PosterReel />
@@ -92,6 +79,7 @@ export default function ServicesPage() {
                     ))}
                   </ul>
                   <p className="sk-model__price">{m.price}</p>
+                  <Link className="sk-link" href="/contact">Get a custom quote ↗</Link>
                 </BentoTile>
               ))}
             </MagicBento>

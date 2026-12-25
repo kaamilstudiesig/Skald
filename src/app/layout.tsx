@@ -1,3 +1,4 @@
+import { CONTACT, origin } from "@/content/site";
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost, Marcellus } from "next/font/google";
 import { SmoothScroll } from "@/components/sk/smooth-scroll";
@@ -15,10 +16,10 @@ const body = Jost({ variable: "--font-jost", subsets: ["latin"] });
 const word = Marcellus({ variable: "--font-marcellus", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"), // TODO(client): real domain
-  title: { default: "Skald — Social media, strategy, story, growth", template: "%s — Skald" },
+  metadataBase: new URL(origin),
+  title: { default: "Skald Media | Digital Marketing Agency in Bengaluru", template: "%s — Skald" },
   description:
-    "Skald is a social media studio. One crew to shoot, edit, post and run Meta ads for your brand, planned around a story people remember.",
+    "Skald Media helps Bengaluru businesses reach customers through social media, video production, websites, SEO, Google Business Profile, Google Ads and Meta Ads.",
   openGraph: { type: "website", siteName: "Skald" },
 };
 
@@ -42,6 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SkNav />
         <main id="main">{children}</main>
         <SkFooter />
+        {CONTACT.whatsapp && <a className="sk-chat" href={CONTACT.whatsapp + "?text=Hi%20Skald%20Media%2C%20can%20we%20discuss%20my%20project%3F"} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "Organization", name: "Skald Media",
+          url: origin, logo: origin + "/brand/skald-mark.png", areaServed: "Bengaluru",
+        }).replace(/</g, "\\u003c") }} />
         {/* touch screens: in-flow end-of-page snap stop (desktop ignores it; the footer stays free there) */}
         <div data-snap-end="" aria-hidden className="-mt-px h-px" />
       </body>

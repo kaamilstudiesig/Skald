@@ -481,7 +481,11 @@ const FlexCarousel = ({
     const container = containerRef.current;
     if (!container) return undefined;
 
+    // OGL dereferences a missing context before it can report failure.
+    const surface = document.createElement("canvas");
+    if (!surface.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false })) return;
     const renderer = new Renderer({
+      canvas: surface,
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: true,
       premultipliedAlpha: true,

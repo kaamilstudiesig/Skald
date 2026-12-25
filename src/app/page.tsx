@@ -7,14 +7,12 @@ import {
   MethodSection,
   NumbersSection,
   ProblemSection,
-  QuotesSection,
   RosterSection,
   ServicesSection,
   WorkSection,
 } from "@/components/sk/sections";
 
-// Tones alternate so neighbours never match:
-// ink hero → steel band → paper → ink → parch → ink → paper → steel (roster, or quotes once real) → parch → ink → steel → deep footer
+export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
@@ -25,10 +23,9 @@ export default function Home() {
       <SkHero />
       <ProblemSection />
       <ServicesSection />
+      <WorkSection />
       <MethodSection />
       <NumbersSection />
-      <WorkSection />
-      <QuotesSection />
       <RosterSection />
       <FitSection />
       <FaqSection />
