@@ -22,6 +22,7 @@ export const BRAND = {
 
 export const nav = [
   { label: "Services", href: "/services" },
+  { label: "DartIt", href: "/dartit" },
   { label: "Work", href: "/work" },
   { label: "Method", href: "/#method" },
   { label: "About", href: "/about" },

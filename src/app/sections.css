@@ -712,3 +712,8 @@
 .sk-screen[aria-labelledby="work-title"] .sk-split { align-items:center; }
 .sk-inner-stepper .sk-checks { max-height:44svh; overflow-y:auto; padding:4px; }
 @media (max-width:600px) { .sk-chat { bottom:12px; right:12px; padding:9px 12px; font-size:14px; } }
+
+.sk-lead .sk-split { align-items:center; }
+.sk-lead .sk-link { color:#fff; margin-top:24px; }
+.sk-lead .sk-lede { margin:0; }
+.sk-navlink[href="/dartit"]:after { content:""; display:inline-block; width:6px; height:6px; margin-left:5px; border-radius:50%; background:#30d37f; vertical-align:middle; }
